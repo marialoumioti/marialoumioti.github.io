@@ -437,7 +437,13 @@ main{padding:26px 0 72px}
       a.classList.toggle('on', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    if (scroll) window.scrollTo(0, 0);
+    var label = { 'published-papers': 'Published Papers', 'working-papers': 'Working Papers', 'policy-media': 'Policy & Media', 'teaching': 'Teaching' }[name];
+    document.title = label ? label + ' | Maria Loumioti' : 'Maria Loumioti';
+    if (scroll) {
+      window.scrollTo(0, 0);
+      /* count each tab the visitor opens as its own page view in Google Analytics */
+      if (typeof window.gtag === 'function') window.gtag('event', 'page_view', { page_title: document.title, page_location: location.href });
+    }
   }
   window.addEventListener('hashchange', function () { show(true); });
   show(false);
