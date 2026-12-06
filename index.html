@@ -21,7 +21,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Maria Loumioti", "url": "https://marialoumioti.github.io/", "image": "https://marialoumioti.github.io/photo.png", "jobTitle": "Associate Professor of Accounting", "worksFor": {"@type": "CollegeOrUniversity", "name": "University of Texas at Dallas", "department": {"@type": "Organization", "name": "Naveen Jindal School of Management"}}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Harvard Business School"}, {"@type": "CollegeOrUniversity", "name": "Athens University of Economics and Business"}], "sameAs": ["https://scholar.google.com/citations?user=Z98qIsgAAAAJ", "https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=1436267", "https://www.linkedin.com/in/maria-loumioti-68982122b/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Open+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Layout: slim top bar (name left, tabs right). Home is two columns: appointments + bio on the left, photo + links on the right. */
@@ -86,6 +86,19 @@ main{padding:26px 0 72px}
 .home-links{display:grid;gap:13px;margin-top:22px;padding:0 8px;font-size:1.14rem;line-height:1.4}
 .home-links a,.home-links span{overflow-wrap:anywhere}
 .cv-note{font-size:.88rem;color:var(--muted);margin-top:-8px}
+.bio-one + .bio-one{margin-top:12px}
+[lang="el"]{font-family:"Open Sans","Helvetica Neue",Arial,sans-serif}
+.home[data-lang="el"]{display:none}
+html[data-ui-lang="el"] .home[data-lang="en"]{display:none}
+html[data-ui-lang="el"] .home[data-lang="el"]{display:grid}
+.site-head .wrap{justify-content:flex-start}
+.tabs{margin-left:auto}
+.lang{display:flex;align-items:center;gap:7px;padding:4px 0 14px;font-size:.95rem;color:var(--muted)}
+.lang button{font:inherit;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;font-weight:300}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed="true"]{color:var(--ink);font-weight:700}
+html.off-home .lang{visibility:hidden}
+@media (max-width:820px){.lang{margin-left:auto}.tabs{order:3;width:100%;margin-left:0}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- Ledger lists (papers) ---------- */
@@ -143,6 +156,11 @@ main{padding:26px 0 72px}
       <a href="#policy-media">Policy &amp; Media</a>
       <a href="#teaching">Teaching</a>
     </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <span aria-hidden="true">|</span>
+      <button type="button" data-set-lang="el" lang="el" aria-pressed="false" title="Ελληνικά">ΕΛ</button>
+    </div>
   </div>
 </header>
 
@@ -152,7 +170,7 @@ main{padding:26px 0 72px}
 <!-- ===================== ABOUT ===================== -->
 <section class="view active" id="view-about" aria-label="About">
   <h1 class="sr-only">Maria Loumioti</h1>
-  <div class="home">
+  <div class="home" data-lang="en" lang="en">
     <div>
       <h2 class="home-h">Main Appointments</h2>
       <ul class="appt-lines">
@@ -172,7 +190,7 @@ main{padding:26px 0 72px}
     <aside aria-label="Photo and links">
       <img class="photo-img" src="photo.png" alt="Maria Loumioti" width="256" height="256">
       <div class="home-links">
-        <a id="cv-link" href="Loumioti_CV.pdf" target="_blank" rel="noopener">CV</a>
+        <a class="cv-link" href="Loumioti_CV.pdf" target="_blank" rel="noopener">CV</a>
         <span id="cv-note" class="cv-note" hidden></span>
         <a href="https://www.linkedin.com/in/maria-loumioti-68982122b/" target="_blank" rel="noopener">LinkedIn</a>
         <span>Email: <a href="mailto:maria.loumioti@utdallas.edu">maria.loumioti@utdallas.edu</a></span>
@@ -181,6 +199,41 @@ main{padding:26px 0 72px}
         <a href="https://www.federalreserve.gov/econres/notes/feds-notes/bank-lending-to-private-credit-size-characteristics-and-financial-stability-implications-20250523.html" target="_blank" rel="noopener">Federal Reserve note citing the direct lending research</a>
         <a href="https://scholar.google.com/citations?user=Z98qIsgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar Page</a>
         <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=1436267" target="_blank" rel="noopener">SSRN Page</a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="home" data-lang="el" lang="el">
+    <div>
+      <h2 class="home-h">Ακαδημαϊκές Θέσεις</h2>
+      <ul class="appt-lines">
+        <li>Αναπληρώτρια Καθηγήτρια Λογιστικής (με μονιμότητα), Σχολή Διοίκησης Επιχειρήσεων Naveen Jindal, Πανεπιστήμιο του Τέξας στο Ντάλας (University of Texas at Dallas), 2020–</li>
+        <li>Μέλος Συντακτικής Επιτροπής, The Accounting Review, 2026–</li>
+        <li>Μέλος Συντακτικής Επιτροπής, European Accounting Review, 2024–</li>
+        <li>Μέλος Συντακτικής Επιτροπής, Contemporary Accounting Research, 2023–</li>
+        <li>Μέλος Συντακτικής Επιτροπής, Journal of Accounting and Economics, 2023–2025</li>
+        <li>Επίκουρη Καθηγήτρια Λογιστικής, Πανεπιστήμιο του Τέξας στο Ντάλας (University of Texas at Dallas), 2017–2020</li>
+        <li>Επισκέπτρια Επίκουρη Καθηγήτρια Λογιστικής, Σχολή Διοίκησης Επιχειρήσεων Sloan του MIT, 2016–2017</li>
+        <li>Επίκουρη Καθηγήτρια Λογιστικής, Πανεπιστήμιο της Νότιας Καλιφόρνιας (University of Southern California), 2012–2017</li>
+      </ul>
+
+      <p class="bio-one">Η Μαρία Λουμιώτη είναι Αναπληρώτρια Καθηγήτρια Λογιστικής στη Σχολή Διοίκησης Επιχειρήσεων Naveen Jindal του Πανεπιστημίου του Τέξας στο Ντάλας (University of Texas at Dallas). Το ερευνητικό της έργο επικεντρώνεται στη χρηματοπιστωτική διαμεσολάβηση και στις αγορές χρέους, με ιδιαίτερη έμφαση σε ζητήματα που ενδιαφέρουν τις ρυθμιστικές και εποπτικές αρχές: τη διαφάνεια των πληροφοριών σε επίπεδο δανείου στις συναλλαγές τιτλοποίησης, τις λογιστικές πρακτικές σε δομημένα χρηματοπιστωτικά προϊόντα (Collateralized Loan Obligations – CLOs), τη μη τραπεζική δανειακή χρηματοδότηση (private debt), καθώς και την αξιοπιστία των χρηματοδοτικών προϊόντων που συνδέονται με κριτήρια ESG και των πληροφοριών που δημοσιεύουν οι τράπεζες σχετικά με την περιβαλλοντική διάσταση της χρηματοδοτικής τους δραστηριότητας.</p>
+      <p class="bio-one">Οι ερευνητικές της εργασίες έχουν δημοσιευθεί στα επιστημονικά περιοδικά <cite>The Accounting Review</cite>, <cite>Management Science</cite>, <cite>Journal of Accounting and Economics</cite>, <cite>Journal of Accounting Research</cite> και <cite>Review of Accounting Studies</cite>. Στο ερευνητικό της έργο έχουν γίνει αναφορές από την Εκτελεστική Επιτροπή της Ευρωπαϊκής Κεντρικής Τράπεζας (ΕΚΤ), στην Έκθεση για την Παγκόσμια Χρηματοπιστωτική Σταθερότητα (Global Financial Stability Report) του Διεθνούς Νομισματικού Ταμείου (ΔΝΤ), καθώς και από το Συμβούλιο των Διοικητών της Ομοσπονδιακής Τράπεζας των ΗΠΑ (Federal Reserve Board) και τον Οργανισμό Οικονομικής Συνεργασίας και Ανάπτυξης (ΟΟΣΑ). Η έρευνά της έχει επίσης παρουσιαστεί στους <cite>Financial Times</cite>, στο <cite>Bloomberg</cite> και στο <cite>American Banker</cite>. Έχει, επίσης, αρθρογραφήσει στο <cite>Harvard Business Review</cite> και στη σειρά κειμένων οικονομικής πολιτικής <cite>SUERF Policy Briefs</cite>.</p>
+      <p class="bio-one">Έχει διατελέσει υπότροφος του ερευνητικού προγράμματος Lamfalussy της Ευρωπαϊκής Κεντρικής Τράπεζας και επισκέπτρια ερευνήτρια στην Τράπεζα της Γαλλίας (Banque de France) και στο ερευνητικό κέντρο Swedish House of Finance. Έχει τιμηθεί με το βραβείο διακεκριμένου αξιολογητή επιστημονικών εργασιών (Outstanding Reviewer Award) του περιοδικού <cite>The Accounting Review</cite> και με το βραβείο αριστείας στη διδασκαλία μεταπτυχιακών προγραμμάτων της Σχολής Διοίκησης Επιχειρήσεων Naveen Jindal.</p>
+      <p class="bio-one">Πριν από την ένταξή της στο Πανεπιστήμιο του Τέξας στο Ντάλας, διετέλεσε Επίκουρη Καθηγήτρια Λογιστικής στο Πανεπιστήμιο της Νότιας Καλιφόρνιας (University of Southern California) και επισκέπτρια Επίκουρη Καθηγήτρια στη Σχολή Διοίκησης Επιχειρήσεων Sloan του MIT. Είναι κάτοχος διδακτορικού τίτλου (DBA) στη Λογιστική και τη Διοίκηση Επιχειρήσεων από το Harvard Business School και πτυχίου στη Λογιστική και Χρηματοοικονομική από το Οικονομικό Πανεπιστήμιο Αθηνών.</p>
+    </div>
+
+    <aside aria-label="Φωτογραφία και σύνδεσμοι">
+      <img class="photo-img" src="photo.png" alt="Μαρία Λουμιώτη" width="256" height="256">
+      <div class="home-links">
+        <a class="cv-link" href="Loumioti_CV.pdf" target="_blank" rel="noopener">Βιογραφικό σημείωμα (CV)</a>
+        <a href="https://www.linkedin.com/in/maria-loumioti-68982122b/" target="_blank" rel="noopener">LinkedIn</a>
+        <span>Email: <a href="mailto:maria.loumioti@utdallas.edu">maria.loumioti@utdallas.edu</a></span>
+        <a href="https://www.ecb.europa.eu/press/blog/date/2023/html/ecb.blog231206~fecd1d1634.en.html" target="_blank" rel="noopener">Ιστολόγιο της ΕΚΤ για την έρευνα σχετικά με τις «glossy green» τράπεζες</a>
+        <a href="https://www.ft.com/content/82ed86c0-4141-415c-b88c-a22672c2424b" target="_blank" rel="noopener">Δημοσίευμα των Financial Times για την έρευνα σχετικά με τις «glossy green» τράπεζες</a>
+        <a href="https://www.federalreserve.gov/econres/notes/feds-notes/bank-lending-to-private-credit-size-characteristics-and-financial-stability-implications-20250523.html" target="_blank" rel="noopener">Σημείωμα της Federal Reserve με αναφορά στην έρευνα για το direct lending</a>
+        <a href="https://scholar.google.com/citations?user=Z98qIsgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Σελίδα Google Scholar</a>
+        <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=1436267" target="_blank" rel="noopener">Σελίδα SSRN</a>
       </div>
     </aside>
   </div>
@@ -447,6 +500,7 @@ main{padding:26px 0 72px}
     });
     var label = { 'published-papers': 'Published Papers', 'working-papers': 'Working Papers', 'policy-media': 'Policy & Media', 'teaching': 'Teaching' }[name];
     document.title = label ? label + ' | Maria Loumioti' : 'Maria Loumioti';
+    document.documentElement.classList.toggle('off-home', name !== 'about');
     if (scroll) {
       window.scrollTo(0, 0);
       /* count each tab the visitor opens as its own page view in Google Analytics */
@@ -458,10 +512,23 @@ main{padding:26px 0 72px}
 })();
 </script>
 <script>
+/* Language switch for the first page: English by default, Greek on request */
+(function () {
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var lang = b.getAttribute('data-set-lang');
+      document.documentElement.setAttribute('data-ui-lang', lang);
+      buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+})();
+</script>
+<script>
 /* CV link: on an ordinary web host this is a normal link to the PDF.
    Inside Claude's viewer, links to files are blocked, so the file is offered as a download instead. */
 (function () {
-  var link = document.getElementById('cv-link');
+  var link = document.querySelector('.cv-link');
   var note = document.getElementById('cv-note');
   if (!link || !window.claude || typeof window.claude.use !== 'function') return;
   document.querySelectorAll('a[target]').forEach(function (x) { x.removeAttribute('target'); });
@@ -475,7 +542,8 @@ main{padding:26px 0 72px}
       return r.blob();
     }).then(function (b) { file = b; });
   }).catch(function () {});
-  link.addEventListener('click', function (e) {
+  Array.prototype.forEach.call(document.querySelectorAll('.cv-link'), function (l) { l.addEventListener('click', onCv); });
+  function onCv(e) {
     if (!saver || !file) return;
     e.preventDefault();
     say('');
@@ -483,7 +551,7 @@ main{padding:26px 0 72px}
       if (err && err.code === 'declined') return;
       say('The CV could not be downloaded in this view.');
     });
-  });
+  }
 })();
 </script>
 </body>
