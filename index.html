@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maria Loumioti</title>
+<meta name="description" content="Maria Loumioti, Associate Professor of Accounting at the University of Texas at Dallas. Research on financial intermediation and debt markets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: slim top bar (name left, tabs right). Home is two columns: appointments + bio on the left, photo + links on the right. */
+  --paper:#ffffff; --surface:#f3f6f8; --ink:#212121; --muted:#5f6368;
+  --rule:#dadce0; --accent:#226e93; --accent-soft:#e6f1f6; --flag:#8a5a12;
+  --display:"Lato", "Helvetica Neue", Arial, sans-serif;
+  --body:"Lato", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#121416; --surface:#1a1d20; --ink:#e6e8ea; --muted:#a0a6ab;
+    --rule:#2c3136; --accent:#7cc0e0; --accent-soft:#1a2a33; --flag:#e0b565;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#121416; --surface:#1a1d20; --ink:#e6e8ea; --muted:#a0a6ab;
+  --rule:#2c3136; --accent:#7cc0e0; --accent-soft:#1a2a33; --flag:#e0b565;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+cite{font-style:italic}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* ---------- Top bar ---------- */
+.site-head{position:sticky;top:0;z-index:10;background:var(--paper)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 32px;flex-wrap:wrap;padding-top:14px;padding-bottom:0}
+.brand{font-family:var(--display);font-weight:300;font-size:1.3rem;color:var(--ink);text-decoration:none;padding-bottom:14px}
+.tabs{display:flex;gap:4px 24px;overflow-x:auto;min-width:0;max-width:100%}
+.tabs a{display:block;white-space:nowrap;padding:4px 0 14px;font-size:1rem;font-weight:300;color:var(--muted);text-decoration:none}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{color:var(--ink);font-weight:400}
+
+/* ---------- Views ---------- */
+main{padding:26px 0 72px}
+.view{display:none}
+.view.active{display:block}
+.page-title{font-size:2rem;margin-bottom:8px}
+.page-lead{color:var(--muted);max-width:65ch;margin-bottom:36px}
+.section{margin-top:44px}
+.section > h2{font-size:1.3rem;padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:6px}
+.section > .hint{color:var(--muted);font-size:.92rem;margin:10px 0 0;max-width:65ch}
+
+/* ---------- Home: left = appointments + bio, right = photo + links ---------- */
+.home{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:32px 48px;align-items:start;padding:0 28px}
+.home-h{font-size:1.45rem;font-weight:700;margin-bottom:16px}
+.appt-lines{display:grid;gap:12px;font-size:1.14rem;line-height:1.4}
+.bio-one{margin-top:22px;font-size:.94rem;line-height:1.62}
+.photo-img{display:block;width:100%;height:auto}
+.home-links{display:grid;gap:13px;margin-top:22px;padding:0 8px;font-size:1.14rem;line-height:1.4}
+.home-links a,.home-links span{overflow-wrap:anywhere}
+.cv-note{font-size:.88rem;color:var(--muted);margin-top:-8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Ledger lists (papers) ---------- */
+.ledger > li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 20px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.ledger .yr{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.92rem;padding-top:3px}
+.ledger h3{font-size:1.14rem;font-weight:600}
+.ledger .meta{margin-top:5px;color:var(--ink)}
+.ledger .meta .with{color:var(--muted)}
+.chip{display:inline-block;font-family:var(--body);font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--flag);border:1px solid currentColor;border-radius:3px;padding:0 6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.notes{margin-top:10px;display:grid;gap:5px;font-size:.92rem;color:var(--muted)}
+.notes li{padding-left:16px;position:relative}
+.notes li::before{content:"";position:absolute;left:0;top:.68em;width:7px;height:1px;background:var(--accent)}
+.scholar{margin-top:22px;color:var(--muted);font-size:.94rem}
+
+/* ---------- Mentions ---------- */
+.mentions > li{padding:14px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:baseline}
+.mentions .src{font-weight:600;font-size:.92rem;grid-column:1}
+.mentions .ttl{grid-column:1}
+.mentions .date{grid-column:2;grid-row:1;color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mentions .with{color:var(--muted);font-size:.92rem;grid-column:1}
+
+/* ---------- Teaching ---------- */
+.courses > li{padding:12px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:baseline}
+.courses .lvl{color:var(--muted);font-size:.92rem}
+.courses .when{color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- Footer ---------- */
+.site-foot{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--muted);font-size:.86rem}
+.site-foot .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+
+@media (max-width:820px){
+  .home{grid-template-columns:minmax(0,1fr);padding:0}
+  .photo-img{max-width:290px}
+  .home-links{padding:0}
+}
+@media (max-width:520px){
+  .wrap{padding:0 18px}
+  .ledger > li{grid-template-columns:minmax(0,1fr)}
+  .ledger .yr{padding:0 0 2px}
+  .mentions > li,.courses > li{grid-template-columns:minmax(0,1fr)}
+  .mentions .date{grid-column:1;grid-row:auto}
+  .page-title{font-size:1.7rem}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#about">Maria Loumioti</a>
+    <nav class="tabs" aria-label="Site">
+      <a href="#about" class="on" aria-current="page">About</a>
+      <a href="#published-papers">Published Papers</a>
+      <a href="#working-papers">Working Papers</a>
+      <a href="#policy-media">Policy &amp; Media</a>
+      <a href="#teaching">Teaching</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<!-- ===================== ABOUT ===================== -->
+<section class="view active" id="view-about" aria-label="About">
+  <h1 class="sr-only">Maria Loumioti</h1>
+  <div class="home">
+    <div>
+      <h2 class="home-h">Main Appointments</h2>
+      <ul class="appt-lines">
+        <li>Associate Professor of Accounting (tenured), Naveen Jindal School of Management, University of Texas at Dallas, 2020–</li>
+        <li>Editorial Board, The Accounting Review, 2026–</li>
+        <li>Editorial Board, European Accounting Review, 2024–</li>
+        <li>Editorial Board, Contemporary Accounting Research, 2023–</li>
+        <li>Editorial Board, Journal of Accounting and Economics, 2023–2025</li>
+        <li>Assistant Professor of Accounting, University of Texas at Dallas, 2017–2020</li>
+        <li>Visiting Assistant Professor of Accounting, MIT Sloan School of Management, 2016–2017</li>
+        <li>Assistant Professor of Accounting, University of Southern California, 2012–2017</li>
+      </ul>
+
+      <p class="bio-one">Maria Loumioti is an Associate Professor of Accounting at the Naveen Jindal School of Management, University of Texas at Dallas. Her research focuses on financial intermediation and debt markets, with an emphasis on questions relevant to regulators: loan-level transparency in securitization, accounting practices in collateralized loan obligations (CLOs), private debt, and the credibility of ESG debt products and banks' sustainability disclosures. Her papers have been published in <cite>The Accounting Review</cite>, <cite>Management Science</cite>, the <cite>Journal of Accounting and Economics</cite>, the <cite>Journal of Accounting Research</cite> and the <cite>Review of Accounting Studies</cite>. Her research has been cited by the ECB Executive Board, the IMF's Global Financial Stability Report, the Federal Reserve Board and the OECD, and covered by the Financial Times, Bloomberg and American Banker. She has also written for <cite>Harvard Business Review</cite> and the SUERF Policy Brief series. She was a Lamfalussy Fellow at the European Central Bank, and a visiting scholar at the Banque de France and the Swedish House of Finance. She has received the Outstanding Reviewer Award from <cite>The Accounting Review</cite> and the Naveen Jindal School of Management Outstanding Graduate Teaching Award. Before joining UT Dallas she was on the faculty of the University of Southern California and a visiting assistant professor at the MIT Sloan School of Management. She holds a DBA in Accounting and Management from Harvard Business School and a BBA in Finance and Accounting from the Athens University of Economics and Business.</p>
+    </div>
+
+    <aside aria-label="Photo and links">
+      <img class="photo-img" src="photo.png" alt="Maria Loumioti" width="256" height="256">
+      <div class="home-links">
+        <a id="cv-link" href="Loumioti_CV.pdf">CV</a>
+        <span id="cv-note" class="cv-note" hidden></span>
+        <a href="https://www.linkedin.com/in/maria-loumioti-68982122b/">LinkedIn</a>
+        <span>Email: <a href="mailto:maria.loumioti@utdallas.edu">maria.loumioti@utdallas.edu</a></span>
+        <a href="https://www.ecb.europa.eu/press/blog/date/2023/html/ecb.blog231206~fecd1d1634.en.html">ECB blog on the “glossy green” banks research</a>
+        <a href="https://www.ft.com/content/82ed86c0-4141-415c-b88c-a22672c2424b">Financial Times coverage of the “glossy green” banks research</a>
+        <a href="https://www.federalreserve.gov/econres/notes/feds-notes/bank-lending-to-private-credit-size-characteristics-and-financial-stability-implications-20250523.html">Federal Reserve note citing the direct lending research</a>
+        <a href="https://scholar.google.com/citations?user=Z98qIsgAAAAJ&amp;hl=en">Google Scholar Page</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===================== PUBLISHED PAPERS ===================== -->
+<section class="view" id="view-published-papers" aria-label="Published Papers">
+  <h1 class="page-title">Published Papers</h1>
+  <p class="page-lead">Refereed journal articles, most recent first. Each journal name links to the article.</p>
+
+  <ol class="ledger" reversed>
+    <li>
+      <div class="yr">2026</div>
+      <div>
+        <h3>The Issuance and Design of Sustainability-linked Loans</h3>
+        <p class="meta"><span class="with">with A. Aleszczyk and G. Serafeim.</span> <a href="https://doi.org/10.2308/TAR-2024-0791"><cite>The Accounting Review</cite></a> <span class="chip">Forthcoming</span></p>
+        <ul class="notes">
+          <li>Invited for presentation at the European Banking Authority (EBA) and the Supervisory Subgroup on Sustainable Finance (SGSF).</li>
+        </ul>
+      </div>
+    </li>
+    <li>
+      <div class="yr">2025</div>
+      <div>
+        <h3>“Glossy Green” Banks: The Disconnect Between Environmental Disclosures and Lending Activities</h3>
+        <p class="meta"><span class="with">with M. Giannetti, M. Jasova and C. Mendicino.</span> <a href="https://doi.org/10.1287/mnsc.2024.07420"><cite>Management Science</cite></a> <span class="chip">Forthcoming</span></p>
+        <ul class="notes">
+          <li>Invited for presentation at the European Central Bank (ECB) Executive Board, Federal Reserve Board, Federal Reserve Bank of New York, Bank of Italy, Bank of Spain, Sveriges Riksbank and Bank of France.</li>
+          <li>Cited by the ECB Executive Board (May 2024) and in the IMF's Global Financial Stability Report (October 2023).</li>
+          <li>ECB Working Paper Series.</li>
+        </ul>
+      </div>
+    </li>
+    <li>
+      <div class="yr">2021</div>
+      <div>
+        <h3>The Harmonization of Lending Standards within Banks through Mandated Loan-Level Transparency</h3>
+        <p class="meta"><span class="with">with J. K. Kang and R. Wittenberg Moerman.</span> <a href="https://doi.org/10.1016/j.jacceco.2021.101386"><cite>Journal of Accounting and Economics</cite></a> 72 (1), August 2021.</p>
+        <ul class="notes">
+          <li>Invited for presentation at the European Central Bank (ECB).</li>
+          <li>ECB Working Paper Series.</li>
+        </ul>
+      </div>
+    </li>
+    <li>
+      <div class="yr">2019</div>
+      <div>
+        <h3>Making Sense of Soft Information: Interpretation Bias and Loan Quality</h3>
+        <p class="meta"><span class="with">with D. Campbell and R. Wittenberg Moerman.</span> <a href="https://doi.org/10.1016/j.jacceco.2019.101240"><cite>Journal of Accounting and Economics</cite></a> 68 (2–3), November–December 2019.</p>
+        <ul class="notes">
+          <li>Journal of Accounting and Economics Annual Conference, 2018.</li>
+        </ul>
+      </div>
+    </li>
+    <li>
+      <div class="yr">2019</div>
+      <div>
+        <h3>Portfolio Performance Manipulation in Collateralized Loan Obligations</h3>
+        <p class="meta"><span class="with">with F. Vasvari.</span> <a href="https://doi.org/10.1016/j.jacceco.2018.09.003"><cite>Journal of Accounting and Economics</cite></a> 67 (2–3), April–May 2019.</p>
+      </div>
+    </li>
+    <li>
+      <div class="yr">2018</div>
+      <div>
+        <h3>Corporate Loan Securitization and the Standardization of Financial Covenants</h3>
+        <p class="meta"><span class="with">with Z. Bozanic and F. Vasvari.</span> <a href="https://doi.org/10.1111/1475-679X.12186"><cite>Journal of Accounting Research</cite></a> 56 (1), March 2018.</p>
+      </div>
+    </li>
+    <li>
+      <div class="yr">2017</div>
+      <div>
+        <h3>Enhancing Loan Quality through Transparency: Evidence from the European Central Bank Loan Level Reporting Initiative</h3>
+        <p class="meta"><span class="with">with A. Ertan and R. Wittenberg Moerman.</span> <a href="https://doi.org/10.1111/1475-679X.12162"><cite>Journal of Accounting Research</cite></a> 55 (4), September 2017.</p>
+        <ul class="notes">
+          <li>Invited for presentation at the Bank of France.</li>
+        </ul>
+      </div>
+    </li>
+    <li>
+      <div class="yr">2015</div>
+      <div>
+        <h3>Speaking of the Short-term: Disclosure Horizon and Managerial Myopia</h3>
+        <p class="meta"><span class="with">with F. Brochet and G. Serafeim.</span> <a href="https://doi.org/10.1007/s11142-015-9329-8"><cite>Review of Accounting Studies</cite></a> 20 (3), September 2015.</p>
+        <ul class="notes">
+          <li>Review of Accounting Studies Annual Conference, 2014.</li>
+        </ul>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ===================== WORKING PAPERS ===================== -->
+<section class="view" id="view-working-papers" aria-label="Working Papers">
+  <h1 class="page-title">Working Papers</h1>
+  <p class="page-lead">Current working papers.</p>
+
+  <div class="section" style="margin-top:0">
+    <h2>Working papers</h2>
+    <ul class="ledger">
+      <li>
+        <div class="yr">2026</div>
+        <div>
+          <h3>The Hidden Health Costs of Meeting Earnings Targets</h3>
+          <p class="meta"><span class="with">with G. Ormazabal and D. Schröder.</span></p>
+        </div>
+      </li>
+      <li>
+        <div class="yr">2025</div>
+        <div>
+          <h3>Direct Lending: Determinants, Characteristics and Quality of Direct Loans</h3>
+          <p class="meta"><span class="with">Revise for submission.</span></p>
+          <ul class="notes">
+            <li>Cited in policy publications by the Federal Reserve Board (2025) and the Oesterreichische Nationalbank (2024).</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="yr">2025</div>
+        <div>
+          <h3>The Use of Intangible Assets as Loan Collateral</h3>
+          <p class="meta"><span class="with">Revise for submission.</span></p>
+          <ul class="notes">
+            <li>Cited in OECD policy reports (2013–2021).</li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== POLICY & MEDIA ===================== -->
+<section class="view" id="view-policy-media" aria-label="Policy and Media">
+  <h1 class="page-title">Policy &amp; Media</h1>
+  <p class="page-lead">Selected citations of the research by central banks, international institutions, practitioners and the press, with articles written for a wider audience.</p>
+
+  <div class="section" style="margin-top:0">
+    <h2>Central banks and international institutions</h2>
+    <ul class="mentions">
+      <li><span class="src">Federal Reserve Board, FEDS Notes</span><span class="date">May 23, 2025</span><a class="ttl" href="https://www.federalreserve.gov/econres/notes/feds-notes/bank-lending-to-private-credit-size-characteristics-and-financial-stability-implications-20250523.html">Bank Lending to Private Credit: Size, Characteristics, and Financial Stability Implications</a></li>
+      <li><span class="src">Oesterreichische Nationalbank, OeNB Report 2024/20</span><span class="date">November 6, 2024</span><a class="ttl" href="https://www.oenb.at/en/daten-und-forschung/publikationen/publikationsreihen/oenb-report/2024/report-2024-20-private-credit.html">Private credit – the de-banking of lending</a></li>
+      <li><span class="src">European Central Bank, speech by Piero Cipollone, Member of the Executive Board</span><span class="date">May 26, 2024</span><a class="ttl" href="https://www.ecb.europa.eu/press/key/date/2024/html/ecb.sp240526~ef011def12.en.html">Europe's tragedy of the horizon: the green transition and the role of the ECB</a></li>
+      <li><span class="src">European Central Bank blog</span><span class="date">December 6, 2023</span><a class="ttl" href="https://www.ecb.europa.eu/press/blog/date/2023/html/ecb.blog231206~fecd1d1634.en.html">Green lending: do banks walk the talk?</a></li>
+      <li><span class="src">IMF, Global Financial Stability Report, Chapter 3</span><span class="date">October 2023</span><a class="ttl" href="https://www.elibrary.imf.org/display/book/9798400249686/CH003.xml">Financial Sector Policies to Unlock Private Climate Finance in Emerging Market and Developing Economies</a></li>
+      <li><span class="src">Deutsche Bundesbank Research Brief</span><span class="date">August 2022</span><a class="ttl" href="https://www.bundesbank.de/en/publications/research/research-brief/2022-52-securitisation-896180">On the replenishment of securitised portfolios and the role of reputation and transparency in the securitisation market</a></li>
+      <li><span class="src">OECD</span><span class="date">2021</span><a class="ttl" href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/09/mind-the-financing-gap-enhancing-the-contribution-of-intangible-assets-to-productivity_d2e72eb1/7aefd0d9-en.pdf">Mind the Financing Gap: Enhancing the Contribution of Intangible Assets to Productivity</a></li>
+      <li><span class="src">OECD</span><span class="date">August 17, 2016</span><a class="ttl" href="https://www.oecd.org/en/publications/boosting-kazakhstan-s-national-intellectual-property-system-for-innovation_9789264260955-en.html">Boosting Kazakhstan's National Intellectual Property System for Innovation</a></li>
+      <li><span class="src">OECD</span><span class="date">July 29, 2015</span><a class="ttl" href="https://one.oecd.org/document/DSTI/ICCP(2014)17/CHAP9/FINAL/en/pdf">IP-Based Financing of Innovative Firms</a></li>
+      <li><span class="src">OECD</span><span class="date">October 10, 2013</span><a class="ttl" href="https://www.oecd.org/en/publications/supporting-investment-in-knowledge-capital-growth-and-innovation_9789264193307-en.html">Supporting Investment in Knowledge Capital, Growth and Innovation</a></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Practitioner publications</h2>
+    <ul class="mentions">
+      <li><span class="src">London Stock Exchange Group (LSEG)</span><span class="date">2021</span><a class="ttl" href="https://docs.londonstockexchange.com/sites/default/files/documents/lseg_esg_report_jan_2021.pdf">Your Guide to ESG Reporting</a></li>
+      <li><span class="src">FCLTGlobal</span><span class="date">September 2019</span><a class="ttl" href="https://www.fcltglobal.org/wp-content/uploads/predicting-long-term-success-for-corporations-and-investors-worldwide.pdf">Predicting Long-term Success for Corporations and Investors Worldwide</a></li>
+      <li><span class="src">CFA Institute</span><span class="date">June 1, 2012</span><a class="ttl" href="https://rpc.cfainstitute.org/policy/positions/visionary-board-leadership">Visionary Board Leadership: Stewardship for the Long Term</a></li>
+      <li><span class="src">PwC, Strategy+Business</span><span class="date">June 1, 2012</span><a class="ttl" href="https://www.strategy-business.com/article/re00191">How a Short-Term Strategy Can Backfire</a></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Press</h2>
+    <ul class="mentions">
+      <li><span class="src">Phileleftheros (Cyprus)</span><span class="date">November 29, 2026</span><span class="ttl" lang="el">Άλλα λένε και άλλα κάνουν τράπεζες για πράσινο δανεισμό</span></li>
+      <li><span class="src">Global Finance Magazine</span><span class="date">June 11, 2026</span><a class="ttl" href="https://gfmag.com/features/private-credit-defaults/">Private Credit: A Hot Market Hits a Crossroads</a></li>
+      <li><span class="src">Financial Times (UK)</span><span class="date">December 6, 2023</span><a class="ttl" href="https://www.ft.com/content/82ed86c0-4141-415c-b88c-a22672c2424b">Eurozone banks ‘greenwash’ loans to big polluters, ECB says</a></li>
+      <li><span class="src">Handelsblatt (Germany)</span><span class="date">December 6, 2023</span><a class="ttl" href="https://www.handelsblatt.com/finanzen/geldpolitik/esg-was-ezb-oekonominnen-ueber-nachhaltige-kreditvergabe-herausgefunden-haben/100002402.html">What ECB economists have discovered about sustainable lending</a></li>
+      <li><span class="src">Il Sole 24 Ore (Italy)</span><span class="date">December 6, 2023</span><a class="ttl" href="https://www.ilsole24ore.com/art/le-banche-molto-verdi-fanno-piu-prestiti-imprese-alte-emissioni-carbonio-AF3vMovB">“Green” banks lend more to companies with high carbon emissions</a></li>
+      <li><span class="src">Agence France-Presse (France)</span><span class="date">December 6, 2023</span><a class="ttl" lang="fr" href="https://www.lorientlejour.com/article/1359877/engagement-pour-le-climat-les-banques-accusees-deffet-daffichage-par-des-experts-de-la-bce.html">Les banques accusées d'effet d'affichage par des experts de la BCE</a></li>
+      <li><span class="src">L'Agefi (France)</span><span class="date">December 6, 2023</span><a class="ttl" lang="fr" href="https://www.agefi.fr/news/banque-assurance/des-economistes-de-la-bce-denoncent-le-greenwashing-des-grandes-banques-europeennes">Des économistes de la BCE dénoncent le greenwashing des grandes banques européennes</a></li>
+      <li><span class="src">Naftemporiki (Greece)</span><span class="date">December 6, 2023</span><a class="ttl" href="https://www.naftemporiki.gr/finance/world/1544262/ekt-kapoies-trapezes-miloyn-oikologika-alla-daneizoyn-perissotera-stis-rypogones-viomichanies/">ECB: Some banks talk “green”, but lend more to polluting industries</a></li>
+      <li><span class="src">NordSip (Sweden)</span><span class="date">May 10, 2023</span><a class="ttl" href="https://nordsip.com/2023/05/10/glossy-green-banks-in-the-spotlight/">‘Glossy Green’ Banks in the Spotlight</a></li>
+      <li><span class="src">Financial Times (UK)</span><span class="date">June 18, 2020</span><a class="ttl" href="https://www.ft.com/content/0b0e09b0-9362-11ea-899a-f62a20d54625">Inventors learn to deploy their assets as collateral</a></li>
+      <li><span class="src">American Banker</span><span class="date">May 10, 2017</span><a class="ttl" href="https://www.americanbanker.com/podcast/when-soft-data-improves-loan-decisions-and-when-it-doesnt">When ‘soft’ data improves loan decisions, and when it doesn't</a></li>
+      <li><span class="src">American Banker</span><span class="date">April 13, 2017</span><a class="ttl" href="https://www.americanbanker.com/opinion/soros-first-female-cio-bro-bias-in-lending">Bro bias in Lending</a></li>
+      <li><span class="src">Bloomberg</span><span class="date">April 10, 2017</span><a class="ttl" href="https://www.bloomberg.com/news/articles/2017-04-10/bros-don-t-let-bros-lend-money">Bros Don't Let Bros Lend Money</a></li>
+      <li><span class="src">Forbes India</span><span class="date">May 7, 2012</span><a class="ttl" href="https://www.forbesindia.com/article/harvard/the-high-risks-of-shortterm-management/32780/1">The High Risks of Short-Term Management</a></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Articles and commentary</h2>
+    <ul class="mentions">
+      <li><span class="src">ECGI Blog</span><span class="date">July 2024</span><span class="ttl">“Glossy Green” Banks: The Disconnect Between Environmental Disclosures and Lending Activities</span><span class="with">with M. Giannetti, M. Jasova and C. Mendicino</span></li>
+      <li><span class="src">SUERF Policy Brief</span><span class="date">April 2024</span><span class="ttl">Do European banks burnish their disclosures glossy green?</span><span class="with">with M. Giannetti, M. Jasova and C. Mendicino</span></li>
+      <li><span class="src">Creditflux</span><span class="date">March 2020</span><span class="ttl">CLO managers don't always prioritize profits</span><span class="with">with F. Vasvari</span></li>
+      <li><span class="src">CLS Blue Sky Blog</span><span class="date">June 2018</span><span class="ttl">Corporate Loan Securitization and the Standardization of Financial Covenants</span><span class="with">with Z. Bozanic and F. Vasvari</span></li>
+      <li><span class="src">Corporate Finance Biz Journal, 7/2012</span><span class="date">October 2012</span><span class="ttl">Lending Against Intangibles</span></li>
+      <li><span class="src">Harvard Business Review</span><span class="date">June 2012</span><span class="ttl">Short-termism: Don't blame investors</span><span class="with">with F. Brochet and G. Serafeim</span></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Harvard Business School case studies</h2>
+    <ul class="mentions">
+      <li><span class="src">Sustainability Finance at Itaú</span><span class="date">2022</span><span class="with">with G. Serafeim and B. Maletta</span></li>
+      <li><span class="src">GBAA: Appraising Trademark Liquidation Values</span><span class="date">2013</span><span class="with">with P. Healy</span></li>
+      <li><span class="src">Corruption at Siemens</span><span class="date">2007</span><span class="with">with P. Healy</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== TEACHING ===================== -->
+<section class="view" id="view-teaching" aria-label="Teaching">
+  <h1 class="page-title">Teaching</h1>
+  <p class="page-lead">Recipient of the Naveen Jindal School of Management Outstanding Graduate Teaching Award, 2020.</p>
+
+  <div class="section" style="margin-top:0">
+    <h2>University of Texas at Dallas</h2>
+    <ul class="courses">
+      <li><div>Accounting for Managers<div class="lvl">Graduate</div></div><span class="when">2018–2023, 2025</span></li>
+      <li><div>Introduction to Financial Accounting<div class="lvl">Undergraduate</div></div><span class="when">2025</span></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>MIT Sloan School of Management</h2>
+    <ul class="courses">
+      <li><div>Corporate Financial Accounting<div class="lvl">Undergraduate and graduate elective</div></div><span class="when">2016–2017</span></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>University of Southern California</h2>
+    <ul class="courses">
+      <li><div>Accounting for Non-business Majors<div class="lvl">Undergraduate</div></div><span class="when">2014–2015</span></li>
+      <li><div>Introduction to Managerial Accounting<div class="lvl">Undergraduate</div></div><span class="when">2013</span></li>
+      <li><div>Introduction to Accounting<div class="lvl">Undergraduate</div></div><span class="when">2012</span></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Doctoral teaching</h2>
+    <ul class="courses">
+      <li><div>PhD seminar series on Financial Intermediation<div class="lvl">University of Texas at Dallas</div></div><span class="when">2025</span></li>
+      <li><div>Doctoral Colloquium<div class="lvl">Financial Management and Accounting Research Conference (FMARC)</div></div><span class="when">2023</span></li>
+      <li><div>PhD workshop: Private Debt<div class="lvl">Monash University (2024), University of Padova (2024), Singapore Management University (2023), University of Texas at Dallas (2017)</div></div><span class="when">2017–2024</span></li>
+      <li><div>PhD workshop: Current Topics on Behavioral Lending<div class="lvl">Stockholm School of Economics / Swedish House of Finance (2019), New York University (2019), University of Amsterdam (2019), MIT Sloan School of Management (2017)</div></div><span class="when">2017–2019</span></li>
+      <li><div>PhD workshop: New Data and New Research Ideas<div class="lvl">University of Southern California</div></div><span class="when">2015</span></li>
+    </ul>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Maria Loumioti</span>
+    <span>Last updated December 2026</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.tabs a'));
+  function show(scroll) {
+    var name = (location.hash || '#about').slice(1);
+    if (!document.getElementById('view-' + name)) name = 'about';
+    views.forEach(function (v) { v.classList.toggle('active', v.id === 'view-' + name); });
+    links.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + name;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (scroll) window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', function () { show(true); });
+  show(false);
+})();
+</script>
+<script>
+/* CV link: on an ordinary web host this is a normal link to the PDF.
+   Inside Claude's viewer, links to files are blocked, so the file is offered as a download instead. */
+(function () {
+  var link = document.getElementById('cv-link');
+  var note = document.getElementById('cv-note');
+  if (!link || !window.claude || typeof window.claude.use !== 'function') return;
+  var saver = null, file = null;
+  function say(t) { if (note) { note.textContent = t; note.hidden = !t; } }
+  window.claude.use('downloads').then(function (d) {
+    if (!d) return;
+    saver = d;
+    return fetch(link.getAttribute('href')).then(function (r) {
+      if (!r.ok) throw new Error('CV file not found');
+      return r.blob();
+    }).then(function (b) { file = b; });
+  }).catch(function () {});
+  link.addEventListener('click', function (e) {
+    if (!saver || !file) return;
+    e.preventDefault();
+    say('');
+    saver.save({ filename: 'Loumioti_CV.pdf', data: file }).catch(function (err) {
+      if (err && err.code === 'declined') return;
+      say('The CV could not be downloaded in this view.');
+    });
+  });
+})();
+</script>
+</body>
+</html>
