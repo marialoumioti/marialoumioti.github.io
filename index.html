@@ -57,6 +57,7 @@ main{padding:26px 0 72px}
 .view{display:none}
 .view.active{display:block}
 .page-title{font-size:2rem;margin-bottom:8px}
+.page-title + .ledger,.page-title + .section{margin-top:18px !important}
 .page-lead{color:var(--muted);max-width:65ch;margin-bottom:36px}
 .section{margin-top:44px}
 .section > h2{font-size:1.3rem;padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:6px}
@@ -173,7 +174,6 @@ main{padding:26px 0 72px}
 <!-- ===================== PUBLISHED PAPERS ===================== -->
 <section class="view" id="view-published-papers" aria-label="Published Papers">
   <h1 class="page-title">Published Papers</h1>
-  <p class="page-lead">Refereed journal articles, most recent first. Each journal name links to the article.</p>
 
   <ol class="ledger" reversed>
     <li>
@@ -259,7 +259,6 @@ main{padding:26px 0 72px}
 <!-- ===================== WORKING PAPERS ===================== -->
 <section class="view" id="view-working-papers" aria-label="Working Papers">
   <h1 class="page-title">Working Papers</h1>
-  <p class="page-lead">Current working papers.</p>
 
   <div class="section" style="margin-top:0">
     <h2>Working papers</h2>
@@ -445,6 +444,7 @@ main{padding:26px 0 72px}
   var link = document.getElementById('cv-link');
   var note = document.getElementById('cv-note');
   if (!link || !window.claude || typeof window.claude.use !== 'function') return;
+  document.querySelectorAll('a[target]').forEach(function (x) { x.removeAttribute('target'); });
   var saver = null, file = null;
   function say(t) { if (note) { note.textContent = t; note.hidden = !t; } }
   window.claude.use('downloads').then(function (d) {
