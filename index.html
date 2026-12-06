@@ -97,7 +97,10 @@ html[data-ui-lang="el"] .home[data-lang="el"]{display:grid}
 .lang button{font:inherit;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;font-weight:300}
 .lang button:hover{color:var(--ink)}
 .lang button[aria-pressed="true"]{color:var(--ink);font-weight:700}
-html.off-home .lang{visibility:hidden}
+html[data-ui-lang="el"] .lang{margin-left:auto}
+html[data-ui-lang="el"] .tabs{order:3;width:100%;margin-left:0;flex-wrap:wrap}
+html[data-ui-lang="el"] .tabs a{white-space:normal}
+[lang="el"] h2,[lang="el"] h3{font-family:inherit}
 @media (max-width:820px){.lang{margin-left:auto}.tabs{order:3;width:100%;margin-left:0}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
@@ -148,13 +151,13 @@ html.off-home .lang{visibility:hidden}
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="#about">Maria Loumioti</a>
+    <a class="brand" href="#about" data-en="Maria Loumioti" data-el="Μαρία Λουμιώτη">Maria Loumioti</a>
     <nav class="tabs" aria-label="Site">
-      <a href="#about" class="on" aria-current="page">About</a>
-      <a href="#published-papers">Published Papers</a>
-      <a href="#working-papers">Working Papers</a>
-      <a href="#policy-media">Policy &amp; Media</a>
-      <a href="#teaching">Teaching</a>
+      <a href="#about" class="on" aria-current="page" data-en="About" data-el="Σχετικά">About</a>
+      <a href="#published-papers" data-en="Published Papers" data-el="Δημοσιεύσεις">Published Papers</a>
+      <a href="#working-papers" data-en="Working Papers" data-el="Εργασίες υπό Εξέλιξη">Working Papers</a>
+      <a href="#policy-media" data-en="Policy &amp; Media" data-el="Αναφορές στα ΜΜΕ και από Ρυθμιστικές και Εποπτικές Αρχές">Policy &amp; Media</a>
+      <a href="#teaching" data-en="Teaching" data-el="Διδασκαλία">Teaching</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
@@ -241,7 +244,7 @@ html.off-home .lang{visibility:hidden}
 
 <!-- ===================== PUBLISHED PAPERS ===================== -->
 <section class="view" id="view-published-papers" aria-label="Published Papers">
-  <h1 class="page-title">Published Papers</h1>
+  <h1 class="page-title" data-en="Published Papers" data-el="Δημοσιεύσεις">Published Papers</h1>
 
   <ol class="ledger" reversed>
     <li>
@@ -326,7 +329,7 @@ html.off-home .lang{visibility:hidden}
 
 <!-- ===================== WORKING PAPERS ===================== -->
 <section class="view" id="view-working-papers" aria-label="Working Papers">
-  <h1 class="page-title">Working Papers</h1>
+  <h1 class="page-title" data-en="Working Papers" data-el="Εργασίες υπό Εξέλιξη">Working Papers</h1>
 
   <div class="section" style="margin-top:0">
     <ul class="ledger">
@@ -363,7 +366,7 @@ html.off-home .lang{visibility:hidden}
 
 <!-- ===================== POLICY & MEDIA ===================== -->
 <section class="view" id="view-policy-media" aria-label="Policy and Media">
-  <h1 class="page-title">Policy &amp; Media</h1>
+  <h1 class="page-title" data-en="Policy &amp; Media" data-el="Αναφορές στα ΜΜΕ και από Ρυθμιστικές και Εποπτικές Αρχές">Policy &amp; Media</h1>
   <p class="page-lead">Selected citations of the research by central banks, international institutions, practitioners and the press, with articles written for a wider audience.</p>
 
   <div class="section" style="margin-top:0">
@@ -427,7 +430,7 @@ html.off-home .lang{visibility:hidden}
 
 <!-- ===================== TEACHING ===================== -->
 <section class="view" id="view-teaching" aria-label="Teaching">
-  <h1 class="page-title">Teaching</h1>
+  <h1 class="page-title" data-en="Teaching" data-el="Διδασκαλία">Teaching</h1>
   <p class="page-lead">Recipient of the Naveen Jindal School of Management Outstanding Graduate Teaching Award, 2020.</p>
 
   <div class="section" style="margin-top:0">
@@ -500,7 +503,6 @@ html.off-home .lang{visibility:hidden}
     });
     var label = { 'published-papers': 'Published Papers', 'working-papers': 'Working Papers', 'policy-media': 'Policy & Media', 'teaching': 'Teaching' }[name];
     document.title = label ? label + ' | Maria Loumioti' : 'Maria Loumioti';
-    document.documentElement.classList.toggle('off-home', name !== 'about');
     if (scroll) {
       window.scrollTo(0, 0);
       /* count each tab the visitor opens as its own page view in Google Analytics */
@@ -512,7 +514,7 @@ html.off-home .lang{visibility:hidden}
 })();
 </script>
 <script>
-/* Language switch for the first page: English by default, Greek on request */
+/* Language switch: English by default; Greek for the first page and for the tab names and page titles */
 (function () {
   var buttons = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
   buttons.forEach(function (b) {
@@ -520,6 +522,10 @@ html.off-home .lang{visibility:hidden}
       var lang = b.getAttribute('data-set-lang');
       document.documentElement.setAttribute('data-ui-lang', lang);
       buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-el]'), function (el) {
+        el.textContent = el.getAttribute('data-' + lang);
+        if (lang === 'el') el.setAttribute('lang', 'el'); else el.removeAttribute('lang');
+      });
     });
   });
 })();
